@@ -1,0 +1,11 @@
+import 'dotenv/config';
+import neo4j, { Driver } from 'neo4j-driver';
+
+const uri = process.env.COGNODB_URI;
+const username = process.env.COGNODB_USERNAME;
+const password = process.env.COGNODB_PASSWORD;
+if (!uri || !username || !password) throw new Error('Missing COGNODB_URI, COGNODB_USERNAME, or COGNODB_PASSWORD');
+
+export const driver: Driver = neo4j.driver(uri, neo4j.auth.basic(username, password), { maxConnectionPoolSize: 20 });
+export async function verifyDatabase() { await driver.verifyConnectivity(); }
+export async function closeDatabase() { await driver.close(); }
